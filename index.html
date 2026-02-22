@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FastFood Elite | Premium Taste</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        /* CSS QISMI */
+        :root {
+            --primary-color: #ff4757;
+            --secondary-color: #2f3542;
+            --accent-color: #ffa502;
+            --bg-light: #f1f2f6;
+            --white: #ffffff;
+            --card-shadow: 0 15px 35px rgba(0,0,0,0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            overflow-x: hidden;
+        }
+
+        /* Navigatsiya */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 8%;
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px); /* Shishasimon effekt */
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255,255,255,0.3);
+        }
+
+        .logo {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 26px;
+            font-weight: 800;
+            color: var(--secondary-color);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .logo span {
+            color: var(--primary-color);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 30px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: var(--secondary-color);
+            font-weight: 600;
+            font-size: 15px;
+            transition: 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: var(--primary-color);
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.6)), 
+                        url('https://images.unsplash.com/photo-1514327605112-b887c0e61c0a?q=80&w=1600');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 0 10%;
+            color: var(--white);
+        }
+
+        .hero h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 4rem;
+            max-width: 600px;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            text-shadow: 2px 4px 10px rgba(0,0,0,0.3);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+
+        .btn-main {
+            padding: 15px 40px;
+            background: var(--primary-color);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 18px;
+            box-shadow: 0 8px 15px rgba(255, 71, 87, 0.4);
+            transition: all 0.4s ease;
+        }
+
+        .btn-main:hover {
+            transform: scale(1.05);
+            background: #ff6b81;
+            box-shadow: 0 12px 20px rgba(255, 71, 87, 0.5);
+        }
+
+        /* Menu Section */
+        .menu-section {
+            padding: 100px 10%;
+            text-align: center;
+        }
+
+        .section-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            width: 60%;
+            height: 4px;
+            background: var(--primary-color);
+            position: absolute;
+            bottom: -10px;
+            left: 20%;
+            border-radius: 2px;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-top: 20px;
+        }
+
+        /* Modern Card Design */
+        .card {
+            background: var(--white);
+            border-radius: 25px;
+            overflow: hidden;
+            box-shadow: var(--card-shadow);
+            transition: all 0.4s ease;
+            position: relative;
+        }
+
+        .card:hover {
+            transform: translateY(-15px);
+        }
+
+        .image-container {
+            position: relative;
+            overflow: hidden;
+            height: 250px;
+        }
+
+        .card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: 0.5s;
+        }
+
+        .card:hover img {
+            transform: scale(1.1);
+        }
+
+        .card-content {
+            padding: 25px;
+        }
+
+        .card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            color: var(--secondary-color);
+        }
+
+        .card p {
+            color: #747d8c;
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .price {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        .add-btn {
+            background: var(--secondary-color);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .add-btn:hover {
+            background: var(--primary-color);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--secondary-color);
+            color: white;
+            padding: 40px 10% 20px;
+            text-align: center;
+        }
+
+        .footer-content {
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            padding-bottom: 20px;
+            margin-bottom: 20px;
+        }
+
+        /* Responsivlik (Mobil qurilmalar uchun) */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            nav ul { display: none; } /* Mobil menyu soddalashtirildi */
+            .hero { align-items: center; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">Elite<span>Food</span></div>
+        <ul>
+            <li><a href="#">Bosh sahifa</a></li>
+            <li><a href="#menu">Menyu</a></li>
+            <li><a href="#">Chegirmalar</a></li>
+            <li><a href="#">Aloqa</a></li>
+        </ul>
+    </nav>
+
+    <header class="hero">
+        <h1>Siz Kutgan Haqiqiy Ta'm!</h1>
+        <p>Premium ingredientlar va 20 daqiqalik yetkazib berish xizmati.</p>
+        <a href="#menu" class="btn-main">Menyuni ko'rish</a>
+    </header>
+
+    <section id="menu" class="menu-section">
+        <h2 class="section-title">Eng Ko'p Sotiladiganlar</h2>
+        
+        <div class="menu-grid">
+            <div class="card">
+                <div class="image-container">
+                    <img src="https://images.unsplash.com/photo-1571091718767-18b5b1457add?q=80&w=600" alt="Cheeseburger">
+                </div>
+                <div class="card-content">
+                    <h3>Double Cheese</h3>
+                    <p>Ikki qavatli suvli go'sht, cheddar pishlog'i va bizning maxsus "Elite" sousimiz.</p>
+                    <div class="card-footer">
+                        <span class="price">42,000 so'm</span>
+                        <button class="add-btn">Qo'shish</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="image-container">
+                    <img src="https://images.unsplash.com/photo-1593560708920-61dd98c46a4e?q=80&w=600" alt="Pizza">
+                </div>
+                <div class="card-content">
+                    <h3>Pepperoni Luxe</h3>
+                    <p>Italiancha pepperoni, achchiq xalapenyo va mozzarella pishlog'i uyg'unligi.</p>
+                    <div class="card-footer">
+                        <span class="price">75,000 so'm</span>
+                        <button class="add-btn">Qo'shish</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="image-container">
+                    <img src="https://images.unsplash.com/photo-1562967914-608f82629710?q=80&w=600" alt="Nuggets">
+                </div>
+                <div class="card-content">
+                    <h3>Crispy Chicken</h3>
+                    <p>Tillarang qovurilgan tovuq bo'lakchalari, barbekyu sousi bilan birga taqdim etiladi.</p>
+                    <div class="card-footer">
+                        <span class="price">28,000 so'm</span>
+                        <button class="add-btn">Qo'shish</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <h3>EliteFood Express</h3>
+            <p>Manzil: Toshkent sh., Amir Temur ko'chasi, 10-uy</p>
+            <p>Tel: +998 71 200 00 00</p>
+        </div>
+        <p>&copy; 2024 Barcha huquqlar himoyalangan.</p>
+    </footer>
+
+</body>
+</html>
